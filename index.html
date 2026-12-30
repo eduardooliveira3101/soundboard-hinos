@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- O YouTube só libera o player se souber de qual endereço ele foi aberto -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Hino no Botão</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%23F7C600'/><circle cx='16' cy='16' r='11' fill='%23fff'/><circle cx='16' cy='16' r='7' fill='%230B5D34'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Saira+Semi+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>Hino no Botão</h1>
+    <div class="ajustes">
+      <label>Sortear entre
+        <select id="filtro"></select>
+      </label>
+      <label>Volume
+        <input id="volume" type="range" min="0" max="100" value="70">
+      </label>
+    </div>
+  </header>
+
+  <main>
+    <p id="aviso" class="aviso" role="alert" hidden></p>
+
+    <section class="campo" aria-label="Sorteio">
+      <div class="placar" aria-live="polite">
+        <p id="nome" class="placar-nome">Aperte o botão</p>
+        <p id="lugar" class="placar-lugar">O hino de um time qualquer começa a tocar.</p>
+        <button id="parar" class="parar" type="button" hidden>Parar</button>
+      </div>
+
+      <div class="circulo">
+        <!-- O círculo central do campo também é a barra de progresso do hino -->
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <circle class="linha" cx="100" cy="100" r="97" pathLength="100"/>
+          <circle id="progresso" class="linha linha-progresso" cx="100" cy="100" r="97" pathLength="100"/>
+        </svg>
+        <button id="sortear" class="botao botao-grande" type="button">
+          <span class="botao-centro">
+            <span id="sortear-sigla" class="sigla">Sortear</span>
+            <span id="sortear-dica" class="dica">um hino</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="telao">
+        <div id="player"></div>
+        <p id="telao-vazio" class="telao-vazio">O vídeo aparece aqui</p>
+      </div>
+    </section>
+
+    <section id="mesa" class="mesa" aria-label="Escolher um time"></section>
+  </main>
+
+  <script src="times.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

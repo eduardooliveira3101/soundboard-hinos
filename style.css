@@ -1,0 +1,214 @@
+:root {
+  --feltro: #0b5d34;
+  --feltro-claro: #0e683b;
+  --cal: #f4f8f0;
+  --amarelo: #f7c600;
+  --tinta: #0a2616;
+  --madeira: #7b4320;
+
+  --titulo: "Bowlby One", "Arial Black", sans-serif;
+  --texto: "Saira Semi Condensed", "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+body {
+  min-height: 100vh;
+  border: 14px solid var(--madeira);
+  /* faixas do gramado */
+  background: repeating-linear-gradient(90deg, var(--feltro) 0 90px, var(--feltro-claro) 90px 180px);
+  color: var(--cal);
+  font: 400 1rem/1.4 var(--texto);
+}
+
+:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 4px; }
+
+/* ---------- topo ---------- */
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+  padding: 18px 28px;
+}
+h1 { font: 400 1.5rem/1 var(--titulo); }
+
+.ajustes { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+.ajustes label { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+
+select {
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--cal);
+  color: var(--tinta);
+  font: 600 1rem var(--texto);
+}
+input[type="range"] { width: 130px; accent-color: var(--amarelo); }
+
+.aviso {
+  margin: 0 28px 18px;
+  padding: 14px 18px;
+  border-radius: 4px;
+  background: var(--amarelo);
+  color: var(--tinta);
+  font-weight: 600;
+}
+
+/* ---------- campo: placar | botão | telão ---------- */
+.campo {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 40px;
+  padding: 28px;
+  border-block: 4px solid var(--cal);
+}
+/* linha do meio de campo */
+.campo::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 4px;
+  margin-left: -2px;
+  background: var(--cal);
+}
+
+.placar-nome { font: 400 clamp(1.7rem, 3.1vw, 2.9rem)/1.05 var(--titulo); overflow-wrap: break-word; }
+.placar-lugar { margin-top: 10px; font-size: 1.2rem; }
+.parar {
+  margin-top: 20px;
+  padding: 10px 22px;
+  border: 3px solid var(--cal);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--cal);
+  font: 700 1.05rem var(--texto);
+  cursor: pointer;
+}
+.parar:hover { background: var(--cal); color: var(--tinta); }
+
+.circulo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(290px, 31vw, 410px);
+  aspect-ratio: 1;
+}
+.circulo svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.linha { fill: var(--feltro); stroke: var(--cal); stroke-width: 2; }
+.linha-progresso {
+  fill: none;
+  stroke: var(--amarelo);
+  stroke-width: 5;
+  stroke-dasharray: 0 100;
+}
+
+.telao {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  min-height: 200px; /* tamanho mínimo que o YouTube exige */
+  width: 100%;
+  max-width: 480px;
+  justify-self: end;
+  background: var(--tinta);
+  border: 6px solid var(--tinta);
+}
+.telao iframe { display: block; width: 100%; height: 100%; border: 0; }
+.telao-vazio { position: absolute; inset: 0; display: grid; place-items: center; background: var(--tinta); }
+
+/* ---------- o botão de futebol de mesa ---------- */
+.botao {
+  --c1: var(--amarelo);
+  --c2: #ffffff;
+  --c3: var(--feltro);
+  --letra: #ffffff;
+  --alto: 4px;
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, var(--c2) 0 77%, var(--c1) 78%);
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / .25),
+    inset 0 calc(var(--alto) * .5) calc(var(--alto) * .6) rgb(255 255 255 / .45),
+    0 var(--alto) 0 color-mix(in srgb, var(--c1), #000 35%),
+    0 calc(var(--alto) * 1.8) calc(var(--alto) * 1.5) rgb(0 0 0 / .4);
+  color: var(--letra);
+  font-family: var(--titulo);
+  cursor: pointer;
+  transition: transform .08s, box-shadow .08s;
+}
+.botao:active, .botao.apertado {
+  transform: translateY(calc(var(--alto) * .8));
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / .25),
+    0 calc(var(--alto) * .2) 0 color-mix(in srgb, var(--c1), #000 35%),
+    0 calc(var(--alto) * .4) calc(var(--alto) * .5) rgb(0 0 0 / .4);
+}
+.botao-centro {
+  display: grid;
+  place-content: center;
+  width: 62%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--c3);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / .2);
+  text-align: center;
+  line-height: 1;
+}
+
+.botao-grande { --alto: 16px; width: 74%; margin-top: -10px; }
+.botao-grande .sigla { font-size: clamp(1.45rem, 2.2vw, 1.95rem); }
+.botao-grande.tem-time .sigla { font-size: clamp(2.4rem, 3.7vw, 3.3rem); }
+.botao-grande .dica { margin-top: 8px; font: 700 1.05rem var(--texto); }
+
+/* ---------- mesa com todos os times ---------- */
+.mesa { padding: 12px 28px 48px; }
+.grupo h2 { margin: 28px 0 14px; font: 700 1.25rem var(--texto); }
+.grupo ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 20px 10px;
+  padding: 0;
+  list-style: none;
+}
+.grupo li { display: grid; justify-items: center; align-content: start; gap: 12px; text-align: center; line-height: 1.15; }
+.botao-time { width: 74px; }
+.botao-time .sigla { font-size: .84rem; }
+.botao-time[aria-pressed="true"] { outline: 4px solid var(--amarelo); outline-offset: 4px; }
+/* times fora do sorteio continuam clicáveis, só ficam apagados */
+.grupo.fora .botao { opacity: .45; }
+
+/* ---------- telas menores ---------- */
+@media (max-width: 960px) {
+  body { border-width: 8px; }
+  .topo, .campo, .mesa { padding-inline: 16px; }
+  .aviso { margin-inline: 16px; }
+  .campo { overflow-x: clip; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 24px; }
+  /* com tudo empilhado, a linha do meio passa na horizontal, atrás do botão */
+  .campo::before { display: none; }
+  .circulo { order: -1; }
+  .circulo::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100vw;
+    height: 4px;
+    transform: translate(-50%, -50%);
+    background: var(--cal);
+  }
+  .placar { text-align: center; }
+  .telao { justify-self: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .botao { transition: none; }
+}
